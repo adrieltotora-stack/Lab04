@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.sp
 import com.example.lab04.ui.theme.Lab04Theme
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.background
 import androidx.compose.ui.res.painterResource
 
 class MainActivity : ComponentActivity() {
@@ -38,13 +39,25 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun GreetingCard() {
     Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp)
+            .background(Color(0xFFE3F2FD)),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(text = "Welcome to the Course!", fontSize = 28.sp, fontWeight = FontWeight.Bold)
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(text = "Hello, Student!", fontSize = 20.sp)
+        Text(
+            text = "Welcome to the Course!",
+            fontSize = 32.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = Color(0xFF1565C0)
+        )
+        Spacer(modifier = Modifier.height(20.dp))
+        Text(
+            text = "Hello, Student!",
+            fontSize = 22.sp,
+            color = Color(0xFF424242)
+        )
         Spacer(modifier = Modifier.height(16.dp))
         TextField(
             value = "",
