@@ -14,6 +14,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.lab04.ui.theme.Lab04Theme
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,11 +43,17 @@ fun GreetingCard() {
         Text(text = "Welcome to the Course!", fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(16.dp))
         Text(text = "Hello, Student!", fontSize = 20.sp)
+        Spacer(modifier = Modifier.height(16.dp))
+        TextField(
+            value = "",
+            onValueChange = {},
+            label = { Text("Enter your name") }
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Image(
+            painter = painterResource(id = R.drawable.ic_launcher_foreground),
+            contentDescription = "Course Image",
+            modifier = Modifier.size(100.dp)
+        )
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun PreviewGreetingCard() {
-    GreetingCard()
 }
