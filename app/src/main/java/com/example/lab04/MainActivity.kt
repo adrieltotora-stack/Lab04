@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.lab04.ui.theme.Lab04Theme
 import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 
 class MainActivity : ComponentActivity() {
@@ -55,8 +56,14 @@ fun GreetingCard() {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceAround
         ) {
-            Button(onClick = { }) { Text("Accept") }
-            Button(onClick = { }) { Text("Decline") }
+            Button(
+                onClick = { },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1565C0))
+            ) { Text("Accept", color = Color.White) }
+            Button(
+                onClick = { },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB71C1C))
+            ) { Text("Decline", color = Color.White) }
         }
         Spacer(modifier = Modifier.height(16.dp))
         Image(
