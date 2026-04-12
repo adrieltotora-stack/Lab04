@@ -37,8 +37,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun GreetingCard() {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier.fillMaxSize().padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
         Text(text = "Welcome to the Course!", fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(16.dp))
@@ -49,6 +50,14 @@ fun GreetingCard() {
             onValueChange = {},
             label = { Text("Enter your name") }
         )
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceAround
+        ) {
+            Button(onClick = { }) { Text("Accept") }
+            Button(onClick = { }) { Text("Decline") }
+        }
         Spacer(modifier = Modifier.height(16.dp))
         Image(
             painter = painterResource(id = R.drawable.ic_launcher_foreground),
